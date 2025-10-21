@@ -16,6 +16,13 @@ build:
 	@go build -ldflags="-X main.version=dev-$(shell git rev-parse --short HEAD) -X main.commit=$(shell git rev-parse HEAD) -X main.date=$(shell date -u '+%Y-%m-%dT%H:%M:%SZ')" -o $(BUILD_DIR)/$(BINARY_NAME) $(MAIN_PACKAGE)
 	@echo "Built $(BINARY_NAME) in $(BUILD_DIR)/ directory"
 
+# Build for Windows (cross-compile)
+build-windows:
+	@echo "Building $(BINARY_NAME) for Windows..."
+	@mkdir -p $(BUILD_DIR)
+	@GOOS=windows GOARCH=amd64 go build -ldflags="-X main.version=dev-$(shell git rev-parse --short HEAD) -X main.commit=$(shell git rev-parse HEAD) -X main.date=$(shell date -u '+%Y-%m-%dT%H:%M:%SZ')" -o $(BUILD_DIR)/$(BINARY_NAME).exe $(MAIN_PACKAGE)
+	@echo "Built $(BINARY_NAME).exe for Windows in $(BUILD_DIR)/ directory"
+
 # Build and run the application
 run: build
 	@echo "Running $(BINARY_NAME)..."
@@ -165,6 +172,7 @@ release-check:
 help:
 	@echo "Available targets:"
 	@echo "  build         - Build the application"
+	@echo "  build-windows - Build for Windows (cross-compile)"
 	@echo "  run           - Build and run the application"
 	@echo "  dev           - Run in development mode (no build step)"
 	@echo "  deps          - Download and tidy dependencies"
@@ -180,7 +188,7 @@ help:
 	@echo "  build-all     - Build for multiple platforms using GoReleaser"
 	@echo "  release       - Create release with GoReleaser (requires git tag)"
 	@echo "  release-check - Check GoReleaser configuration"
-	@echo "  build-test-harness - Build the script test harness"  
+	@echo "  build-test-harness - Build the script test harness"
 	@echo "  test-scripts  - Run basic script tests"
 	@echo "  test-all-scripts - Test all TWX scripts in twx-scripts/"
 	@echo "  test-script   - Test single script (use SCRIPT=path)"

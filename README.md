@@ -9,7 +9,7 @@ scripting, and an interactive terminal interface.
 
 **⚠️ Early Alpha - Not for Production Use**
 
-- **Limited testing**: Only tested on Linux with modern terminals like Konsole
+- **Limited testing**: Tested on Linux and Windows with modern terminals
 - **TWX compatibility incomplete**: See [@docs/twx-gaps.md](docs/twx-gaps.md) for detailed analysis
 
 ## Features
@@ -26,12 +26,27 @@ scripting, and an interactive terminal interface.
 ### Prerequisites
 
 - Go 1.19 or later
-- Make (for build automation)
+- Make (for build automation on Linux/macOS)
 
 ### Building
 
+**On Linux/macOS:**
 ```bash
 make build
+```
+
+**On Windows:**
+```bash
+# If you have make installed (via WSL, Git Bash, or MinGW)
+make build-windows
+
+# Or build directly with Go
+go build -o twist.exe .
+```
+
+**Cross-compile for Windows from Linux/macOS:**
+```bash
+make build-windows
 ```
 
 ### Running Tests
@@ -42,9 +57,17 @@ make test
 
 ### Usage
 
+**On Linux/macOS:**
 ```bash
-./twist [options]
+./bin/twist [script_name.ts]
 ```
+
+**On Windows:**
+```cmd
+.\bin\twist.exe [script_name.ts]
+```
+
+Note: Windows users should run this in a proper terminal emulator like Windows Terminal, PowerShell, or ConEmu for the best experience.
 
 ## Development
 
@@ -63,6 +86,19 @@ make test
 This project is based on the [TWX Proxy](http://wiki.classictw.com/index.php/Application:TWX_Proxy), specifically the recent fork at https://github.com/TW2002/twxp. TWX Proxy is a well-established tool in the Trade Wars 2002 community that provides scripting and automation capabilities for the game.
 
 ## FAQ
+
+### Q: Does this work on Windows?
+
+Yes! As of the latest version, Twist fully supports Windows. The signal handling has been updated to be Windows-compatible, and you can build and run natively on Windows.
+
+**Recommended terminals for Windows:**
+- **Windows Terminal** (recommended) - Best modern terminal for Windows
+- **PowerShell** - Good compatibility
+- **ConEmu** - Alternative terminal emulator
+- **Git Bash** - Works but may have some limitations
+
+**Not recommended:**
+- Legacy Command Prompt (cmd.exe) - May have display issues with TUI applications
 
 ### Q: The screen jumps up and down when running in tmux - how do I fix this?
 
